@@ -33,6 +33,16 @@ This folder contains the implementation plan. The phase files are the working so
 - Inertia connects the Laravel application and Vue pages; do not introduce a separate API layer without a concrete need.
 - Use Form Requests / Actions / existing project conventions where they fit. Avoid creating service layers just for the sake of abstraction.
 
+### PHP quality standards
+
+- Use PHPStan for static analysis. Keep its configuration committed and run it locally and in CI.
+- Start with a realistic baseline for the existing codebase, then raise strictness deliberately as the project grows. Do not use a permanently ignored baseline to hide newly introduced issues.
+- Use Laravel-aware PHPStan extensions when compatible with the selected Laravel/PHP versions.
+- Use Rector for explicit, reviewable refactoring and supported automated upgrades.
+- Keep Rector configuration committed; run it in dry-run/diff mode in CI so CI reports changes rather than modifying files.
+- Do not run broad Rector transformations blindly. Review diffs and run the relevant test suite after applying changes.
+- PHPStan and Rector complement each other: PHPStan analyzes code; Rector proposes/applies transformations.
+
 ### Offline strategy
 
 Offline support is a first-class requirement, not a final polish item.
@@ -56,6 +66,8 @@ Offline support is a first-class requirement, not a final polish item.
 ### Quality
 
 - Pest for Laravel/backend tests.
+- PHPStan for PHP static analysis.
+- Rector for controlled PHP refactoring and upgrade automation.
 - Vitest for Vue unit/component tests.
 - Playwright for critical end-to-end and offline scenarios.
-- Test important user flows, not only individual methods.
+- Run relevant checks locally and in CI; test important user flows, not only individual methods.
