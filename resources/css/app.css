@@ -1,0 +1,228 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/*
+  ---break---
+*/
+
+/*
+  MixWallet design tokens (v0.2, starting point, not final)
+  Target: Tailwind CSS 4 + shadcn-vue (Reka UI)
+
+  Open decisions (defaults chosen, easy to flip):
+  [A] Light surfaces are WARM (cream-tinted) instead of cool lavender-grey.
+      To revert: --background #F7F6F8, --border #E2DFE6, --input #D9D5DF,
+      --muted #EEECF1, --secondary #EEECF1, --accent #EEECF1.
+  [B] Dark-mode primary button is WARM WHITE, not gold. Gold stays an accent
+      (logo, focus ring, selected state). To use gold instead:
+      .dark --primary #C5A46D, --primary-foreground #0D0C10.
+
+  RULE: any delete, remove, disconnect or other irreversible action MUST use
+  the destructive (danger) style: solid for confirmation buttons, outline or
+  ghost-with-red-text for secondary placements, red text for menu items.
+  Never use primary, secondary or gold for these.
+*/
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------- Light theme ---------- */
+:root {
+    --radius: 0.625rem;
+
+    /* Surfaces */
+    --background: #f7f4ee;
+    --foreground: #34313d;
+    --card: #ffffff;
+    --card-foreground: #34313d;
+    --popover: #ffffff;
+    --popover-foreground: #34313d;
+
+    /* Brand action: charcoal */
+    --primary: #34313d;
+    --primary-foreground: #f7f4ee;
+    --secondary: #efebe3;
+    --secondary-foreground: #34313d;
+
+    /* Quiet surfaces and text */
+    --muted: #efebe3;
+    --muted-foreground: #6b6672;
+    --accent: #ede8de;
+    --accent-foreground: #34313d;
+
+    /* Lines and focus */
+    --border: #e6e1d8;
+    --input: #ddd7cc;
+    --ring: #9c7b38;
+
+    /* Interaction states (hover / pressed) */
+    --primary-hover: #45414f;
+    --primary-active: #241f2c;
+    --secondary-hover: #e8e2d6;
+    --secondary-active: #dfd8c9;
+    --accent-active: #e3dcce;
+    --destructive-hover: #9e322d;
+    --destructive-active: #872a26;
+
+    /* Financial semantics (never reuse brand gold for these) */
+    --destructive: #b23a34;
+    --destructive-foreground: #ffffff;
+    --destructive-subtle: #f6e1df;
+    --success: #3f7d5a;
+    --success-foreground: #ffffff;
+    --success-subtle: #e3f0e8;
+    --warning: #ad5f08;
+    --warning-foreground: #ffffff;
+    --warning-subtle: #f8e8d2;
+
+    /* Brand accent: gold (limited use) */
+    --gold: #c5a46d; /* fills, logo, decorative */
+    --gold-strong: #8a6d35; /* gold text/icons on light (about 4.9:1) */
+    --gold-subtle: #f1e8d4; /* selected or highlighted surface */
+
+    /* Elevation (warm charcoal shadows, kept light) */
+    --shadow-xs: 0 1px 1px rgb(52 49 61 / 0.05);
+    --shadow-sm: 0 1px 2px rgb(52 49 61 / 0.06), 0 1px 1px rgb(52 49 61 / 0.04);
+    --shadow-md:
+        0 4px 10px -2px rgb(52 49 61 / 0.08),
+        0 2px 4px -2px rgb(52 49 61 / 0.05);
+    --shadow-lg:
+        0 12px 28px -6px rgb(52 49 61 / 0.14),
+        0 4px 8px -4px rgb(52 49 61 / 0.06);
+}
+
+/* ---------- Dark theme (designed, not inverted) ---------- */
+.dark {
+    --background: #0d0c10;
+    --foreground: #f4f0e8;
+    --card: #1d1a22;
+    --card-foreground: #f4f0e8;
+    --popover: #1d1a22;
+    --popover-foreground: #f4f0e8;
+
+    --primary: #f4f0e8; /* [B] warm white button */
+    --primary-foreground: #0d0c10;
+    --secondary: #2a2630;
+    --secondary-foreground: #f4f0e8;
+
+    --muted: #25222b;
+    --muted-foreground: #a9a4ae;
+    --accent: #2a2630;
+    --accent-foreground: #f4f0e8;
+
+    --border: #393540;
+    --input: #46414f;
+    --ring: #c5a46d;
+
+    /* Interaction states (hover / pressed) */
+    --primary-hover: #ffffff;
+    --primary-active: #dcd7cd;
+    --secondary-hover: #332e3a;
+    --secondary-active: #3b3643;
+    --accent-active: #352f3d;
+    --destructive-hover: #ea8279;
+    --destructive-active: #d45a50;
+
+    --destructive: #e26d63;
+    --destructive-foreground: #0d0c10;
+    --destructive-subtle: #2e1816;
+    --success: #62b88a;
+    --success-foreground: #0d0c10;
+    --success-subtle: #17261e;
+    --warning: #e0954a;
+    --warning-foreground: #0d0c10;
+    --warning-subtle: #2c2012;
+
+    --gold: #c5a46d;
+    --gold-strong: #d2b57f; /* gold text/icons on dark */
+    --gold-subtle: #2e2820;
+
+    /* On dark, rely on borders; shadows only separate floating layers */
+    --shadow-xs: 0 1px 1px rgb(0 0 0 / 0.3);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+    --shadow-md: 0 6px 14px -4px rgb(0 0 0 / 0.5);
+    --shadow-lg: 0 16px 32px -8px rgb(0 0 0 / 0.6);
+}
+
+/* ---------- Tailwind 4 theme mapping ---------- */
+@theme inline {
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-primary-hover: var(--primary-hover);
+    --color-primary-active: var(--primary-active);
+    --color-secondary-hover: var(--secondary-hover);
+    --color-secondary-active: var(--secondary-active);
+    --color-accent-active: var(--accent-active);
+    --color-destructive-hover: var(--destructive-hover);
+    --color-destructive-active: var(--destructive-active);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-destructive-subtle: var(--destructive-subtle);
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+    --color-success-subtle: var(--success-subtle);
+    --color-warning: var(--warning);
+    --color-warning-foreground: var(--warning-foreground);
+    --color-warning-subtle: var(--warning-subtle);
+
+    --color-gold: var(--gold);
+    --color-gold-strong: var(--gold-strong);
+    --color-gold-subtle: var(--gold-subtle);
+
+    --shadow-xs: var(--shadow-xs);
+    --shadow-sm: var(--shadow-sm);
+    --shadow-md: var(--shadow-md);
+    --shadow-lg: var(--shadow-lg);
+    --font-heading: var(--font-sans);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background text-foreground font-sans antialiased;
+    }
+    /* Amounts must align: use on any money value */
+    .tabular {
+        font-variant-numeric: tabular-nums;
+    }
+}
+/*
+  ---break---
+*/
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+}
