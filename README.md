@@ -10,6 +10,7 @@ A personal kitchen and meal-planning app for managing pantry stock, recipes, sho
 - **UI:** Tailwind CSS 4 + shadcn-vue
 - **PWA:** Vite PWA / Workbox
 - **Offline data:** IndexedDB through Dexie
+- **PHP quality:** PHPStan and Rector
 - **Testing:** Pest, Vitest, and Playwright
 
 Vue is the chosen frontend because EatWhat needs a genuinely useful offline experience: cached recipes, pantry data, shopping lists, and cooking mode must remain usable when the connection drops. Livewire can support offline workflows, but the amount of client-side state and synchronization required here would lead to more custom JavaScript and tighter coupling. Vue gives us a clearer place to own that client-side behavior.
@@ -34,6 +35,7 @@ Implementation is split into small, verifiable phases. Each phase has its own ac
 3. Keep business rules on the Laravel side and interactive/offline state in Vue.
 4. Do not claim a workflow is offline-capable until it has been tested with the network disabled.
 5. Keep synchronization explicit and recoverable. Never silently discard local user changes.
-6. Avoid premature abstractions and optional infrastructure. Redis is not required for the initial release.
+6. Use PHPStan to catch static issues and Rector for controlled, reviewable automated refactoring.
+7. Avoid premature abstractions and optional infrastructure. Redis is not required for the initial release.
 
 See [docs/README.md](docs/README.md) for the roadmap conventions and cross-phase rules.
