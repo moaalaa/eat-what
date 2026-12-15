@@ -12,11 +12,23 @@
 - [ ] Establish a consistent Vue page, component, layout, and composable structure.
 - [ ] Configure Vite and production asset builds.
 - [ ] Add Pest and verify the Laravel test runner.
+- [ ] Add PHPStan with Laravel-aware extensions compatible with the chosen versions.
+- [ ] Configure PHPStan with a committed config and a practical initial analysis level/baseline.
+- [ ] Add Rector and commit its configuration for controlled, reviewable refactoring.
 - [ ] Add Vitest for Vue/TypeScript tests.
 - [ ] Add Playwright and a minimal browser smoke test.
 - [ ] Add formatting, linting, and static checks appropriate to the installed stack.
-- [ ] Add a minimal CI workflow for install, build, and tests.
+- [ ] Add a minimal CI workflow for install, build, tests, PHPStan, and Rector dry-run.
 - [ ] Document local setup and required environment variables.
+- [ ] Document the commands developers should run before committing changes.
+
+## PHP quality tooling
+
+- PHPStan must run without modifying source files.
+- Rector CI check must use dry-run/diff mode and must never rewrite files automatically.
+- Rector changes are applied deliberately, reviewed, and followed by relevant tests.
+- Do not use a broad or permanently stale PHPStan baseline to conceal newly introduced issues.
+- Keep tool versions and configuration reproducible through Composer dependencies and committed config files.
 
 ## Architecture boundaries
 
@@ -42,6 +54,8 @@ This phase does not implement full offline workflows, but it must avoid decision
 - [ ] Laravel serves an Inertia Vue page.
 - [ ] Production frontend assets build successfully.
 - [ ] Pest, Vitest, and Playwright smoke tests run.
+- [ ] PHPStan runs successfully with the committed configuration.
+- [ ] Rector dry-run completes successfully and reports no unreviewed changes.
 - [ ] CI passes on the default branch.
 - [ ] No product-domain implementation is hidden in scaffolding commits.
 
