@@ -1,5 +1,7 @@
 # EatWhat — Product & Implementation Plan
 
+> **Active Gated Execution Tracker:** [plans/eat_what_stages/README.md](eat_what_stages/README.md) (Stages 0–9, strictly one stage at a time with explicit user acceptance).
+
 > This document is the product-level source of truth for the first release. Phase documents in `plans/phases/` own the implementation checklist and acceptance criteria for each phase. Update this document when a product decision changes; do not silently invent a different behavior during implementation.
 
 ## 1. Product direction
