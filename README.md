@@ -38,4 +38,4 @@ Implementation is split into small, verifiable phases. Each phase has its own ac
 6. Use PHPStan to catch static issues and Rector for controlled, reviewable automated refactoring.
 7. Avoid premature abstractions and optional infrastructure. Redis is not required for the initial release.
 
-See [docs/README.md](docs/README.md) for the roadmap conventions and cross-phase rules.
+See [plans/README.md](plans/README.md) for the product plan, UX contract, schema proposal, screen inventory, testing strategy, and cross-phase rules.
