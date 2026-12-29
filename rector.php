@@ -23,6 +23,9 @@ return RectorConfig::configure()
         __DIR__ . '/routes',
         __DIR__ . '/tests',
     ])
+    ->withSkip([
+        __DIR__ . '/bootstrap/cache',
+    ])
     ->withPhpSets(php84: true)
     ->withComposerBased(laravel: true)
     ->withSets([

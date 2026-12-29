@@ -34,7 +34,7 @@
 | Stage | File | Status | User Accepted |
 |---|---|---|---|
 | Stage 0 | [stage-00-codebase-audit-and-architecture-freeze.md](stage-00-codebase-audit-and-architecture-freeze.md) | Accepted | Yes |
-| Stage 1 | [stage-01-foundation-auth-and-tooling.md](stage-01-foundation-auth-and-tooling.md) | Pending | No |
+| Stage 1 | [stage-01-foundation-auth-and-tooling.md](stage-01-foundation-auth-and-tooling.md) | Accepted | Yes |
 | Stage 2 | [stage-02-core-domain-and-data-model.md](stage-02-core-domain-and-data-model.md) | Pending | No |
 | Stage 3 | [stage-03-offline-data-foundation.md](stage-03-offline-data-foundation.md) | Pending | No |
 | Stage 4 | [stage-04-pantry-and-inventory.md](stage-04-pantry-and-inventory.md) | Pending | No |

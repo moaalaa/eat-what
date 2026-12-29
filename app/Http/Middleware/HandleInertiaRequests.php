@@ -35,11 +35,20 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $locale = app()->getLocale();
+
         return [
             ...parent::share($request),
-            'name' => config('app.name'),
-            'auth' => [
+            'name'       => config('app.name'),
+            'appVersion' => '0.1.0',
+            'auth'       => [
                 'user' => $request->user(),
+            ],
+            'locale'    => $locale,
+            'direction' => $locale === 'ar' ? 'rtl' : 'ltr',
+            'flash'     => [
+                'status' => fn () => $request->session()->get('status'),
+                'error'  => fn () => $request->session()->get('error'),
             ],
         ];
     }

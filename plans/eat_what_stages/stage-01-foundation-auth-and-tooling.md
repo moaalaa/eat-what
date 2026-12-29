@@ -1,7 +1,7 @@
 # Stage 1 — Foundation, Auth, Design System & Tooling
 
-- **Status:** Pending
-- **User Accepted:** No
+- **Status:** Accepted
+- **User Accepted:** Yes
 
 ## Objective
 

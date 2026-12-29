@@ -83,6 +83,7 @@
             "Composer\\Config::disableProcessTimeout",
             "npm run check",
             "npm run types:check",
+            "npm run test",
             "@test"
         ],
         "types:check": [
@@ -106,7 +107,7 @@
             "@php artisan package:discover --ansi",
             "@php artisan ide-helper:generate",
             "@php artisan ide-helper:meta",
-            "@php artisan ide-helper:models --nowrite --write-eloquent-helper --write-mixin --phpstorm-noinspections"
+            "@php artisan ide-helper:models --nowrite --write-eloquent-helper --phpstorm-noinspections"
         ],
         "post-update-cmd": [
             "@php artisan vendor:publish --tag=laravel-assets --ansi --force",

@@ -19,14 +19,14 @@ Vue is the chosen frontend because EatWhat needs a genuinely useful offline expe
 
 Implementation is split into small, verifiable phases. Each phase has its own acceptance criteria and should be completed before moving to the next.
 
-- [Phase 01 — Foundation](docs/phases/phase-01-foundation.md)
-- [Phase 02 — Core domain and data model](docs/phases/phase-02-core-domain.md)
-- [Phase 03 — Pantry and inventory](docs/phases/phase-03-pantry-inventory.md)
-- [Phase 04 — Recipes and import](docs/phases/phase-04-recipes-import.md)
-- [Phase 05 — Meal planning and shopping](docs/phases/phase-05-meal-planning-shopping.md)
-- [Phase 06 — Cooking mode](docs/phases/phase-06-cooking-mode.md)
-- [Phase 07 — PWA and offline-first workflows](docs/phases/phase-07-pwa-offline.md)
-- [Phase 08 — Hardening and release](docs/phases/phase-08-hardening-release.md)
+- [Phase 01 — Foundation](plans/phases/phase-01-foundation.md)
+- [Phase 02 — Core domain and data model](plans/phases/phase-02-core-domain.md)
+- [Phase 03 — Pantry and inventory](plans/phases/phase-03-pantry-inventory.md)
+- [Phase 04 — Recipes and import](plans/phases/phase-04-recipes-import.md)
+- [Phase 05 — Meal planning and shopping](plans/phases/phase-05-meal-planning-shopping.md)
+- [Phase 06 — Cooking mode](plans/phases/phase-06-cooking-mode.md)
+- [Phase 07 — PWA and offline-first workflows](plans/phases/phase-07-pwa-offline.md)
+- [Phase 08 — Hardening and release](plans/phases/phase-08-hardening-release.md)
 
 ## Working rules
 
@@ -38,4 +38,4 @@ Implementation is split into small, verifiable phases. Each phase has its own ac
 6. Use PHPStan to catch static issues and Rector for controlled, reviewable automated refactoring.
 7. Avoid premature abstractions and optional infrastructure. Redis is not required for the initial release.
 
-See [plans/README.md](plans/README.md) for the product plan, UX contract, schema proposal, screen inventory, testing strategy, and cross-phase rules.
+See [plans/README.md](plans/README.md) for the product plan, UX contract, schema proposal, screen inventory, testing strategy, and cross-phase rules, and [plans/eat_what_stages/README.md](plans/eat_what_stages/README.md) for the active gated stage tracker.
