@@ -18,7 +18,8 @@
   - `.ai/guidelines/database_conventions.md`, `.ai/guidelines/feature_docs.md`, `.ai/guidelines/ui-design.md`
   - `composer.json`, `composer.lock`, `package.json`, `vite.config.ts`, `phpstan.neon`, `rector.php`, `pint.json`, `phpunit.xml`, `tsconfig.json`, `components.json`, `.github/workflows/tests.yml`
   - `config/{app,database,data,inertia,wayfinder}.php`, `bootstrap/app.php`, `routes/web.php`, `app/**`, `database/**`, `resources/**`, `tests/**`
-- **Dependencies:** PHP 8.4+, Composer 2, Node 22+, MySQL 8.4+ (target local/prod database; see `EW-02`), modern browser with IndexedDB and Service Worker support.
+- **Locked decisions record:** [decisions.md](decisions.md) (`Q1`–`Q18`, all confirmed prior to Stage 2).
+- **Dependencies:** PHP 8.4+, Composer 2, Node 22+, MySQL 8.4+ (`local`, `CI`, `production`; SQLite `:memory:` for automated tests per `Q18`), modern browser with IndexedDB and Service Worker support.
 - **Execution split:** **Phase A (Active — EatWhat v1)** spans Stages 0–9. There is **no Phase B Reserved track** because EatWhat v1 has zero unbuilt external module dependencies. Post-v1 items listed in `phase-08-hardening-release.md` (multi-user household collaboration, barcode scanning and external product catalogs, nutrition/medical recommendations, AI-generated recipes, complex ingredient substitutions, native mobile applications, real-time collaboration and push notifications) are explicitly out of scope for v1 and must not appear in Phase A schemas, enums, models, or services.
 
 ## Stage-Gate Rules

@@ -34,6 +34,7 @@ Deliver a focused, distraction-free, touch-friendly cooking mode (`Recipes/Cook.
   - Automatically cache a recipe (plus ingredients, steps, and units) into Dexie when entering cooking mode online, and surface an explicit **"Save for Offline Cooking"** action on `Recipes/Show.vue` with truthful cached status indicator.
   - Allow the full cooking flow (steps, ingredient scaling, checklist, multi-timers) to run 100% offline once cached.
   - When opening an uncached recipe offline, display an honest unavailable state explaining it must be saved online first (with quick link back to cached recipes).
+- **Confirmed timer & stock prompt (`Q16`):** Optional explicit **"Record consumed ingredients in Pantry"** confirmation at the end (never automatic) + visual banner, muteable Web Audio chime, and optional mobile vibration for timers.
 - **Docs:** `docs/cooking_mode.md` + `CHANGELOG.md` update.
 
 ## Out of Scope

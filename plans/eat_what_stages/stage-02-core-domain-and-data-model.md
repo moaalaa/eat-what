@@ -7,19 +7,19 @@
 
 Implement the complete, minimal, offline-compatible EatWhat core data model aligned with [plans/README.md](../README.md) §6: PHP backed string enums, UUIDv7 migrations following `.ai/guidelines/database_conventions.md`, Eloquent models with ownership scopes and translation helpers, authorization policies, factories, bilingual seeders, exact decimal `UnitConverter` and `RecipeScaler` domain services, and generated Spatie `Data` / Wayfinder TypeScript types.
 
-> **Pre-Stage-2 Blocking Gate (`plans/README.md` §6.8):** Confirm all 8 schema decisions before creating migrations: (1) single `pantry_stocks` balance per ingredient+unit vs expiry batches, (2) pantry locations in v1 (deferred by default per §1 & §5.3), (3) categories vs tags vs both, (4) single vs multiple recipes per meal slot, (5) custom user units vs seeded-only, (6) private vs shared global ingredient catalog, (7) local recipe image uploads in v1 (`EW-06`), and (8) exact archive/delete policy and owner-scoped unique constraints.
+> **Pre-Stage-2 Blocking Gate (`plans/README.md` §6.8 — CONFIRMED in [decisions.md](decisions.md)):** All 8 schema decisions are now locked: (1) single `pantry_stocks` balance per `(user, ingredient, unit)` with optional `low_stock_threshold` and `expires_on` (`Q1`), (2) **include** lightweight `pantry_locations` seeded with `Fridge`, `Freezer`, `Dry Pantry` (`Q2`), (3) **both** `recipe_categories` and `recipe_tags` (`Q3`), (4) multiple recipes per meal slot (`Q14c`), (5) seeded reference units **plus user-created custom units** (`Q4`), (6) shared read-only seeded ingredient catalog (`user_id = null`) + user custom ingredients (`Q5`), (7) private `local`-disk recipe image uploads max 2 MB JPEG/PNG/WebP (`Q11`), and (8) `is_active`/`archived_at` + `deleted_at` soft-delete tombstones restricting hard deletes on history-referenced rows (`Q6`), plus ingredient-specific density conversions `ingredient_unit_conversions` (`Q7`).
 
 ## Dependencies
 
 - Stage 1 accepted (`User Accepted: Yes`).
-- Open decisions `EW-05`–`EW-09` confirmed (multilingual validation rule, optional `image_path`, `pantry_locations`, catalog ownership, bigint `users.id`).
+- All Stage 2 decisions (`Q1`–`Q7`, `Q11`, `Q12`) confirmed in [decisions.md](decisions.md).
 
 ## Scope & Deliverables
 
 - **PHP Backed String Enums (`app/Enums/`, TitleCase keys, `#[TypeScript]` exportable):**
-  - `UnitDimension`, `InventoryTransactionType` (`StockIn`, `Consume`, `Adjustment`, `Waste`), `MealSlot`, `ShoppingListStatus`, `ShoppingItemStatus`, `ShoppingItemSource`.
-- **UUIDv7 Migrations (`database/migrations/`, aligned with `plans/README.md` §6):**
-  - `units`, `unit_conversions`, `ingredients`, `pantry_stocks`, `inventory_transactions`, `recipes`, `recipe_ingredients`, `recipe_steps`, optional `recipe_categories` / `recipe_category` (per §6.8), `meal_plans`, `meal_plan_entries`, `shopping_lists`, `shopping_list_items`, `client_operations` (`DECIMAL(14,4)` quantities, `DECIMAL(20,10)` conversion factors, `ar`/`en` JSON columns, `is_active` defaults, **no `pantry_locations` unless approved in §6.8**).
+  - `UnitDimension`, `InventoryTransactionType` (`StockIn`, `Consume`, `Adjustment`, `Waste`), `RecipeDifficulty` (`Easy`, `Medium`, `Hard`), `MealSlot`, `ShoppingListStatus`, `ShoppingItemStatus`, `ShoppingItemSource`.
+- **UUIDv7 Migrations (`database/migrations/`, aligned with `plans/README.md` §6 & `decisions.md`):**
+  - `units` (nullable `user_id` for custom units), `unit_conversions`, `ingredients` (nullable `user_id` for shared catalog), `ingredient_unit_conversions` (optional density conversions), `pantry_locations`, `pantry_stocks` (single balance per user+ingredient+unit+location, optional `low_stock_threshold` & `expires_on`), `inventory_transactions` (append-only), `recipes` (includes `prep_time_minutes`, `cook_time_minutes`, `source_url`, nullable `difficulty`, nullable `image_path`), `recipe_ingredients`, `recipe_steps`, `recipe_categories` + `recipe_category_recipe`, `recipe_tags` + `recipe_tag_recipe`, `meal_plans`, `meal_plan_entries`, `shopping_lists`, `shopping_list_items`, `client_operations` (`DECIMAL(14,4)` quantities, `DECIMAL(20,10)` conversion factors, `ar`/`en` JSON columns, `is_active` defaults, `deleted_at` tombstones where required).
 - **Eloquent Models & Shared Trait (`app/Models/`, `app/Models/Concerns/`):**
   - Models for all 16 tables using `HasUuids` (UUIDv7), `SoftDeletes` where specified, `is_active` boolean casts + `scopeActive()`, enum casts, `decimal` casts (never float math), `version` integer casts, and relationships with explicit return types.
   - Lightweight shared `HasLocalizedAttributes` (or equivalent helper) reading/falling back between `ar` and `en` JSON fields plus matching `LocalizedText` validation rule honoring `EW-05`.

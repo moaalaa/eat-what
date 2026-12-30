@@ -37,6 +37,7 @@ Turn recipes and pantry stock into a weekly or custom-range meal plan and a dedu
   - Cache the active meal plan and active shopping list (with items) in Dexie.
   - Allow viewing and checking off shopping items and adding manual items offline via `operationQueue` (`clientOperationId`).
   - Register shopping sync handler in `useSyncEngine` using deterministic per-item conflict resolution: preserve concurrent `is_purchased` updates with explicit timestamp/version semantics rather than silently clobbering another tab/device's purchase toggle; never discard local pending edits on failure.
+- **Confirmed planning & shopping defaults (`Q14a`–`Q14c`, `Q15`):** Named date-range `meal_plans` (auto-loading active week), locale-aware week start (`Saturday` for `ar`, `Monday` for `en`), multiple recipes per day + `MealSlot`, default `deduct_pantry_stock: true` (toggleable), `DECIMAL(14,4)` persisted with clean display rounding, and explicit **"Add purchased items to Pantry"** confirmation (never auto on check-off).
 - **Docs:** `docs/meal_planning_and_shopping.md` + `CHANGELOG.md` update.
 
 ## Out of Scope

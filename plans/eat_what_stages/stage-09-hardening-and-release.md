@@ -43,6 +43,7 @@ Complete security, privacy, performance, accessibility, responsive, backup/resto
   - `composer ci:check` (includes `vp check`, `vue-tsc --noEmit`, `rector:check`, `lint:check`, `phpstan analyse`, full Pest suite).
   - Full Vitest suite.
   - Full Playwright suite (all 13 critical journeys from `plans/README.md` §9 including desktop, mobile viewport, Light/Dark/System, RTL smoke, and offline E2E scenarios) against production build.
+- **Confirmed DB workflow (`Q18`):** **MySQL 8.4** in all real environments (`local`, `CI`, `production`); **SQLite `:memory:`** for automated tests.
 - **Manual / operational drills:** MySQL backup + restore verification, clean install + fresh migration check, production build + CI green on default branch.
 - **Docs:** `docs/deployment_and_operations.md`, `docs/release_checklist.md`, `CHANGELOG.md` (`v1.0.0`).
 

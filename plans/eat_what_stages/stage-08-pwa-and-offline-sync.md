@@ -46,6 +46,7 @@ Consolidate the incremental offline slices from Stages 3–7 into an installable
   8. Simulate a failed sync, manually retry, and verify zero data loss.
   9. Update the app / service worker while local changes are pending and verify zero data loss.
   10. Sign out (and sign in as another user) and verify private local data is not exposed.
+- **Confirmed PWA & showcase rules (`Q17`, `Q8`):** Use `workbox-build` (`injectManifest`) + `workbox-window` fallback if `vite-plugin-pwa` conflicts with `vite-plus 1.4.0`; keep `/ui-showcase` strictly non-production-only (`!app()->isProduction()`); include full version-conflict resolution UI for offline Recipe and Meal Plan edits.
 - **Docs:** `docs/pwa_and_offline_sync.md` (including explicit cache allowlist/denylist, conflict matrix, and honest offline limitations) + `CHANGELOG.md` update.
 
 ## Out of Scope

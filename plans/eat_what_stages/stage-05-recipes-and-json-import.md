@@ -25,14 +25,15 @@ Enable users to create, edit, organize, search, archive, and view recipes with e
 - **Non-mutating pantry availability (`app/Actions/Recipes/EvaluateRecipeAvailability.php`):**
   - Compares each required `recipe_ingredient` (scaled to requested preview servings via `RecipeScaler`) against active `pantry_items` stock using `UnitConverter`.
   - Classifies each line as `available`, `partial`, `missing`, or `incompatible_unit` (never guessing conversions and never mutating recipes or stock).
-- **Optional private recipe images (ONLY if `EW-06` enables images):**
+- **Private recipe images (`Q11` — ENABLED in v1):**
   - Store uploads on private `local` disk (never public webroot), max 2 MB, JPEG/PNG/WebP MIME + magic-byte validation, unique UUID filenames, cleanup on replace/delete, served through an authorized controller route with `Cache-Control: private, max-age=3600` (never cross-user accessible).
-- **Versioned Quick JSON Import (`app/Actions/Recipes/ImportRecipesFromJson.php`):**
+- **Confirmed recipe metadata & taxonomy (`Q3`, `Q12`):** Include both `recipe_categories` and `recipe_tags`, `prep_time_minutes`, `cook_time_minutes`, optional `source_url`, and optional `difficulty` (`easy`/`medium`/`hard`).
+- **Versioned Quick JSON Import (`app/Actions/Recipes/ImportRecipesFromJson.php`, `Q13a`, `Q13b`):**
   - Documented `schema_version: "1.0"` JSON contract with a downloadable example template inside the UI and `docs/recipes_and_json_import.md`.
   - Strict two-phase execution: treat all imported content as untrusted input, validate the entire payload (structure, `schema_version`, localized `ar`/`en` strings, servings, unit codes, positive decimal quantities, ordered steps, safe `http`/`https` `source_url` validation) **before** writing a single record.
-  - Resolve ingredients explicitly by `slug` / exact normalized name per `EW-08` — reject unknown ingredients with row/field-level errors by default (never silently create near-duplicates); allow creation only when explicitly opted in with `create_missing_ingredients: true`.
+  - **Automatically create** missing ingredients during import (`Q13a`), normalized carefully to avoid accidental duplicates.
   - Run through the exact same domain rules as manual recipe creation inside a DB transaction (zero partial unintended writes on validation error).
-  - Explicit idempotency via `import_external_key` + SHA-256 `import_checksum`: return structured summary counting `created`, `updated`, `skipped` (unchanged checksum), and `rejected` with row/field-level error paths so repeating an import never creates duplicates.
+  - Explicit idempotency via `import_external_key` + SHA-256 `import_checksum`: skip unchanged checksums automatically; **require explicit overwrite confirmation** when an existing `import_external_key` has a changed checksum (`Q13b`). Return structured summary counting `created`, `updated`, `skipped`, and `rejected` with row/field-level error paths.
 - **Vue/Inertia screens (`resources/js/pages/Recipes/`):**
   - `Recipes/Index.vue`, `Recipes/Show.vue` (with availability indicators, serving preview scaler, "Save for offline" action, and "Start Cooking" entry point reserved for Stage 7), `Recipes/Form.vue` (create/edit with drag/reorderable steps and ingredients), `Recipes/Import.vue` (paste/upload JSON, downloadable template, preview validation errors, structured result summary; clearly marked **online-only** when offline).
 - **Offline slice (Dexie read cache):**

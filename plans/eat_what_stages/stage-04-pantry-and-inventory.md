@@ -19,7 +19,9 @@ Build the complete Pantry and Inventory workflow so users can search and manage 
 - **Ingredient management:**
   - Searchable ingredient selector (matches `ar` and `en` names and `slug`, respects `is_active`, includes system catalog `user_id = null` + user's custom ingredients).
   - CRUD for user-owned custom ingredients (with optional `ingredient_unit_conversions` entries) and soft-delete/deactivate toggle; system catalog stays read-only.
-- **Pantry locations:** Deferred out of v1 per `plans/README.md` §1 & §5.3 (include only if explicitly approved in §6.8).
+- **Pantry locations (`Q2`):** Lightweight CRUD, reorder (`sort_order`), default selection (`is_default`), and active/inactive toggle for `pantry_locations` seeded with `Fridge`, `Freezer`, and `Dry Pantry`.
+- **Custom units & ingredients (`Q4`, `Q7`, `Q10`):** Dedicated Ingredients management page/tab alongside inline picker quick-create, supporting user-created custom units and optional ingredient-specific density conversions.
+- **Negative stock & low-stock rules (`Q9`):** Strictly block negative balances on `consume`/`waste` (corrections go through explicit `adjustment`); highlight `0` as Out of stock and `< low_stock_threshold` as Low stock.
 - **Transactional inventory actions (`app/Actions/Pantry/`):**
   - `AddPantryStock` (`stock_in`), `ConsumePantryStock` (`consume`), `AdjustPantryStock` (`adjustment`), and `RemovePantryStock` (`waste`).
   - Every action runs through `IdempotentOperationService` using `client_operation_id`, locks the `pantry_stocks` row (`lockForUpdate()`), converts units strictly via `UnitConverter` (rejecting incompatible units with clear validation errors — never guessing), rejects negative resulting stock unless an explicit adjustment permits it, increments `version`, and inserts immutable `inventory_transactions` rows with signed `quantity_delta`.

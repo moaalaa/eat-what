@@ -33,6 +33,7 @@ Establish the reusable offline persistence and retry-safe synchronization founda
 - **Logout safety wiring:**
   - Trigger `clearUserOfflineData(currentUserId)` in the logout flow before/alongside session termination (and detect user-ID mismatch on app boot to wipe stale prior-user DBs).
 - **Docs:** `docs/offline_data_foundation.md` + `CHANGELOG.md` update.
+- **Confirmed offline write scope (`Q8`):** Support offline write queueing for **Pantry stock mutations, Shopping list check-off/manual-add, Recipes, and Meal Plans** (with version-conflict resolution UI in Stage 8); Quick JSON Import stays online-only.
 
 ## Out of Scope
 
